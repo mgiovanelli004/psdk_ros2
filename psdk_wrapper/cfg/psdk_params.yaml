@@ -23,6 +23,9 @@
       #  auto: hard_sync on M300/M350/M30, composed on every other aircraft
       #  (M3D/3TD, M4E/4T, M4D/4TD, M400 do not provide the HARD_SYNC topic).
       imu_source: "auto"
+      # composed IMU only: true if ACCELERATION_RAW arrives in g instead of
+      # m/s^2 (at rest |linear_acceleration| ~ 1 instead of ~ 9.8)
+      acceleration_raw_in_g: false
 
       file_path: "/logs/media/"
 

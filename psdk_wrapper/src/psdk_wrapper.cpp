@@ -70,6 +70,7 @@ PSDKWrapper::PSDKWrapper(const std::string &node_name)
                     rclcpp::ParameterValue("psdk_perception_camera_link"));
   declare_parameter("publish_transforms", rclcpp::ParameterValue(true));
   declare_parameter("imu_source", rclcpp::ParameterValue("auto"));
+  declare_parameter("acceleration_raw_in_g", rclcpp::ParameterValue(false));
   declare_parameter("hms_return_codes_path", rclcpp::ParameterValue(""));
   declare_parameter("file_path", rclcpp::ParameterValue("/logs/media/"));
 
@@ -622,6 +623,8 @@ PSDKWrapper::load_parameters()
                   telemetry_module_->params_.publish_transforms);
     get_non_mandatory_param("imu_source",
                             telemetry_module_->params_.imu_source);
+    get_parameter("acceleration_raw_in_g",
+                  telemetry_module_->params_.acceleration_raw_in_g);
     // Get data frequency
     get_and_validate_frequency("data_frequency.imu",
                                telemetry_module_->params_.imu_frequency,

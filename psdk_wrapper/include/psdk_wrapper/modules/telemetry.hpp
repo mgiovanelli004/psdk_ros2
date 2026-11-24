@@ -304,6 +304,13 @@ class TelemetryModule : public rclcpp_lifecycle::LifecycleNode
      *    data_frequency.attitude and data_frequency.acceleration must be > 0.
      */
     std::string imu_source{"auto"};
+    /**
+     * Scale ACCELERATION_RAW by the gravity constant in the composed
+     * psdk_ros2/imu. The PSDK header documents this topic in m/s^2, while the
+     * HARD_SYNC accelerations are in g: set it to true if, at rest, the norm
+     * of linear_acceleration is about 1 instead of 9.8.
+     */
+    bool acceleration_raw_in_g{false};
     int imu_frequency;
     int attitude_frequency;
     int acceleration_frequency;

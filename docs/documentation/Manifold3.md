@@ -66,6 +66,7 @@ pass it through as well if it exists (`ls -d /dev/usb-ffs/bulk*`).
   > 0; `psdk_ros2/imu` is published at the `angular_velocity` rate.
   To verify on the aircraft: at rest the norm of `linear_acceleration`
   should be about 9.81 (the PSDK header documents `ACCELERATION_RAW` in m/s²).
+  If it is about 1, the data is in g: set `acceleration_raw_in_g: true`.
 * Frequencies above the aircraft limit are reduced automatically (50 Hz on
   everything except M300/M350).
 * `psdk_ros2/set_control_in_atti_mode` (`std_srvs/SetBool`) and

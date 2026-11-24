@@ -1027,6 +1027,10 @@ TelemetryModule::publish_composed_imu(const tf2::Vector3 &angular_rate_FLU)
   imu_msg.angular_velocity.x = angular_rate_FLU.getX();
   imu_msg.angular_velocity.y = angular_rate_FLU.getY();
   imu_msg.angular_velocity.z = angular_rate_FLU.getZ();
+  if (params_.acceleration_raw_in_g)
+  {
+    acceleration_FLU *= psdk_utils::C_GRAVITY_CONSTANT;
+  }
   imu_msg.linear_acceleration.x = acceleration_FLU.getX();
   imu_msg.linear_acceleration.y = acceleration_FLU.getY();
   imu_msg.linear_acceleration.z = acceleration_FLU.getZ();

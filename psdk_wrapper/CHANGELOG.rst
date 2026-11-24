@@ -11,6 +11,8 @@ Forthcoming
 * Accept ``DJI_MOUNT_POSITION_TYPE_MANIFOLD3_ONBOARD`` and E-Port V3
 * ``imu_source`` parameter: compose ``psdk_ros2/imu`` on aircraft without
   ``HARD_SYNC`` (M3D, M4 series, M400)
+* ``acceleration_raw_in_g`` parameter to scale ``ACCELERATION_RAW`` in the
+  composed IMU if the aircraft reports it in g
 * Clamp FC subscription rates to 50 Hz on aircraft other than M300/M350
 * New services ``set_control_in_atti_mode`` / ``get_control_in_atti_mode``
 * Manifold 3: check the FunctionFS endpoints before PSDK init (the DJI HAL

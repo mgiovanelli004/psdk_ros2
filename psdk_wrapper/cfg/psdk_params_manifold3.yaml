@@ -35,6 +35,9 @@
       publish_transforms: true
 
       imu_source: "auto"
+      # Check at rest: |linear_acceleration| of psdk_ros2/imu must be ~ 9.8.
+      # If it is ~ 1, ACCELERATION_RAW is in g: set this to true.
+      acceleration_raw_in_g: false
 
       # Inside a box-* container only /workspace survives box-rm
       file_path: "/workspace/media/"
